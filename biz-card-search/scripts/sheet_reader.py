@@ -39,7 +39,10 @@ FIELD_KEYS = [
 # Field groups for --field filtering
 NAME_INDICES = [0, 1, 2, 3]  # 姓, 名, 姓ふりがな, 名ふりがな
 COMPANY_INDICES = [4]  # 会社名
-ALL_SEARCH_INDICES = NAME_INDICES + COMPANY_INDICES
+PHONE_INDICES = [9, 10, 11]  # 電話番号, 携帯番号, FAX
+EMAIL_INDICES = [12]  # メールアドレス
+# "all" searches every text field except 登録日時 (timestamp, not meaningful for keyword search)
+ALL_SEARCH_INDICES = [i for i in range(len(FIELD_KEYS)) if FIELD_KEYS[i] != "registered_at"]
 
 
 def load_env() -> dict[str, str]:
@@ -81,6 +84,10 @@ def search_rows(
         indices = NAME_INDICES
     elif field == "company":
         indices = COMPANY_INDICES
+    elif field == "phone":
+        indices = PHONE_INDICES
+    elif field == "email":
+        indices = EMAIL_INDICES
     else:
         indices = ALL_SEARCH_INDICES
 
@@ -111,9 +118,13 @@ def main() -> None:
     parser.add_argument("--spreadsheet-id", help="Spreadsheet ID (overrides .env)")
     parser.add_argument(
         "--field",
-        choices=["name", "company", "all"],
+        choices=["name", "company", "phone", "email", "all"],
         default="all",
-        help="Field to search: name (姓/名/ふりがな), company (会社名), all (default)",
+        help=(
+            "Field to search: name (姓/名/ふりがな), company (会社名), "
+            "phone (電話/携帯/FAX), email (メールアドレス), "
+            "all (every text field, default)"
+        ),
     )
     args = parser.parse_args()
 

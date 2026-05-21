@@ -4,9 +4,9 @@ description: >-
   Search business card (名刺) data registered in Google Spreadsheet by keyword.
   Use when: (1) user wants to search or look up a previously registered business card,
   (2) keywords like "名刺検索", "名刺探す", "名刺を調べる", "名刺を検索", "business card search",
-  (3) user asks to find contact info by name or company name,
+  (3) user asks to find contact info by name, company, phone number, or email,
   (4) user wants to retrieve registered 名刺 data from the spreadsheet.
-  Accepts args: KEYWORD [--spreadsheet-id ID] [--field name|company|all]
+  Accepts args: KEYWORD [--spreadsheet-id ID] [--field name|company|phone|email|all]
 ---
 
 # Biz Card Search
@@ -41,12 +41,22 @@ uv run "$SKILL_DIR/scripts/sheet_reader.py" --query "山田"
 
 ### Filter by field
 
+Default (`--field all`) searches every text field (姓/名/ふりがな/会社名/部署/役職/
+住所/電話/携帯/FAX/メール/Web/SNS 等。登録日時は除外)。Use a specific `--field`
+to narrow the search.
+
 ```bash
 # Name fields only (姓/名/ふりがな)
 uv run "$SKILL_DIR/scripts/sheet_reader.py" --query "山田" --field name
 
 # Company only
 uv run "$SKILL_DIR/scripts/sheet_reader.py" --query "プレイパーク" --field company
+
+# Phone fields (電話番号/携帯番号/FAX)
+uv run "$SKILL_DIR/scripts/sheet_reader.py" --query "03-1234" --field phone
+
+# Email only
+uv run "$SKILL_DIR/scripts/sheet_reader.py" --query "example.com" --field email
 ```
 
 ### Output
