@@ -69,3 +69,17 @@ ui-ux-pro-max
 vercel-react-best-practices
 youtube-channels
 # --- end external skills ---
+
+# --- security hardening (secrets) ---
+.env
+.env.local
+.env.*.local
+token.json
+credentials.json
+client_secret*.json
+.clasprc.json
+*_seed.json
+service_account*.json
+*.pem
+*.key
+id_rsa*
